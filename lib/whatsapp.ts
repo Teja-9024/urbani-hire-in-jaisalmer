@@ -1,34 +1,67 @@
-import { CONTACT_INFO } from "./constants";
+import { siteConfig } from "@/data/site";
 
-export const openWhatsApp = (message: string) => {
-  const WHATSAPP_NUMBER = CONTACT_INFO.whatsappNumber;
-  const encodedMessage = encodeURIComponent(message);
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
-  window.open(whatsappUrl, "_blank");
-};
+interface EnquiryMessageInput {
+  pickupCity?: string;
+  dropCity?: string;
+  travelDate?: string;
+  passengers?: string | number;
+  tripType?: string;
+  name?: string;
+  phone?: string;
+  message?: string;
+}
 
-export const bookVehicle = (vehicleName: string, vehicleType: string) => {
-  const message = `Hi! I'm interested in booking a ${vehicleName} (${vehicleType}). Please share availability and pricing details.`;
-  openWhatsApp(message);
-};
+/**
+ * Builds the WhatsApp text for a filled enquiry form: one labelled line per
+ * detail, so the business can read it at a glance. Empty fields are skipped.
+ */
+export function buildEnquiryMessage({
+  pickupCity,
+  dropCity,
+  travelDate,
+  passengers,
+  tripType,
+  name,
+  phone,
+  message,
+}: EnquiryMessageInput): string {
+  const lines = ["Hello, I would like a quote for a vehicle booking.", ""];
+  const add = (label: string, value?: string | number) => {
+    const text = value === undefined ? "" : String(value).trim();
+    if (text) lines.push(`${label}: ${text}`);
+  };
 
-export const bookTour = (destination: string, tourName: string) => {
-  const message = `Hi! I'm interested in the ${tourName} tour to ${destination}. Please share the complete itinerary, pricing, and availability.`;
-  openWhatsApp(message);
-};
+  add("Name", name);
+  add("Phone", phone);
+  add("Pickup city", pickupCity);
+  add("Drop city", dropCity);
+  add("Travel date", travelDate);
+  add("Passengers", passengers);
+  add("Trip type", tripType);
+  add("Message", message);
 
-export const requestQuote = (pickup: string, drop: string, date: string, passengers: string) => {
-  const message = `Hi! I need a quote for:
-📍 Pickup: ${pickup || "Not specified"}
-📍 Drop: ${drop || "Not specified"}
-📅 Date: ${date || "Not specified"}
-👥 Passengers: ${passengers || "Not specified"}
+  return lines.join("\n");
+}
 
-Please share vehicle options and pricing.`;
-  openWhatsApp(message);
-};
+/**
+ * Builds a pre-filled WhatsApp deep link. No phone numbers or personal
+ * data are hardcoded here — the business number comes from siteConfig,
+ * and enquiry details come from whatever the caller passes in (e.g. a
+ * filled booking form or a page-level default message).
+ */
+export function buildWhatsAppLink(message: string, phone: string = siteConfig.whatsappNumber): string {
+  const encoded = encodeURIComponent(message);
+  return `https://wa.me/${phone}?text=${encoded}`;
+}
 
-export const generalInquiry = () => {
-  const message = "Hi! I'm interested in your vehicle rental services. Please share more details about your offerings.";
-  openWhatsApp(message);
-};
+/** Simple default CTA link used in headers/footers with no form context. */
+export function defaultWhatsAppLink(context?: string): string {
+  const message = context
+    ? `Hello, I want to enquire about Force Urbania hire for ${context}.`
+    : "Hello, I want to enquire about Force Urbania hire in Rajasthan.";
+  return buildWhatsAppLink(message);
+}
+
+export function telHref(phone: string = siteConfig.phone): string {
+  return `tel:${phone}`;
+}

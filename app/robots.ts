@@ -1,12 +1,16 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/data/site";
 
 export default function robots(): MetadataRoute.Robots {
-    return {
-        rules: {
-            userAgent: '*',
-            allow: '/',
-            disallow: ['/private/', '/admin/', '/_next/', '/api/'],
-        },
-        sitemap: 'https://www.urbaniahireinjaisalmer.com/sitemap.xml',
-    }
+  return {
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/"],
+      },
+    ],
+    sitemap: new URL("/sitemap.xml", siteConfig.url).toString(),
+    host: siteConfig.url,
+  };
 }

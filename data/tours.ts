@@ -1,0 +1,66 @@
+/** Cards for the home page. The full tour pages are on the main website. */
+export const tours = [
+  {
+    slug: "jaipur-tour",
+    name: "Jaipur Tour",
+    duration: "1 to 2 days",
+    image: "/images/cities/jaipur.jpg",
+    description: "Pink City sights after your desert stay.",
+  },
+  {
+    slug: "udaipur-tour",
+    name: "Udaipur Tour",
+    duration: "1 to 2 days",
+    image: "/images/cities/udaipur-city-palace.jpg",
+    description: "From sand to lakes and palaces.",
+  },
+  {
+    slug: "mount-abu-tour",
+    name: "Mount Abu Tour",
+    duration: "1 to 2 days",
+    image: "/images/cities/mount-abu.jpg",
+    description: "Trade the heat for hill air.",
+  },
+  {
+    slug: "jodhpur-tour",
+    name: "Jodhpur Tour",
+    duration: "1 to 2 days",
+    image: "/images/cities/mehrangarh-fort.jpg",
+    description: "Mehrangarh and the blue lanes, a natural next stop.",
+  },
+  {
+    slug: "jaisalmer-tour",
+    name: "Jaisalmer Tour",
+    duration: "2 days / 1 night",
+    image: "/images/cities/jaisalmer-fort.jpg",
+    description: "The living fort, havelis and Sam dunes.",
+  },
+  {
+    slug: "bikaner-tour",
+    name: "Bikaner Tour",
+    duration: "1 day",
+    image: "/images/cities/junagarh-fort.jpg",
+    description: "Junagarh Fort and Deshnoke on the desert road.",
+  },
+  {
+    slug: "delhi-tour",
+    name: "Delhi Tour",
+    duration: "1 to 2 days",
+    image: "/images/cities/delhi.jpg",
+    description: "Monuments of the capital in a day or two.",
+  },
+  {
+    slug: "agra-tour",
+    name: "Agra Tour",
+    duration: "1 to 2 days",
+    image: "/images/cities/tajmahal.jpg",
+    description: "The Taj and Agra Fort.",
+  },
+  {
+    slug: "pushkar-tour",
+    name: "Pushkar Tour",
+    duration: "1 day",
+    image: "/images/cities/pushkar.jpg",
+    description: "Lake ghats and the Brahma Temple.",
+  },
+];

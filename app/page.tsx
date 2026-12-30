@@ -1,63 +1,46 @@
-import { Metadata } from "next";
-import HomeClient from "./HomeClient";
+import type { Metadata } from "next";
+import { createMetadata } from "@/lib/seo";
+import { Hero } from "@/components/home/Hero";
+import { FriezeMarquee } from "@/components/home/FriezeMarquee";
+import { WhyChooseUs } from "@/components/home/WhyChooseUs";
+import { FleetSection } from "@/components/home/FleetSection";
+import { CoverageMapSection } from "@/components/home/CoverageMapSection";
+import { TourPackagesGrid } from "@/components/home/TourPackagesGrid";
+import { JourneyGallery } from "@/components/home/JourneyGallery";
+import { ServicesGrid } from "@/components/home/ServicesGrid";
+import { Testimonials } from "@/components/home/Testimonials";
+import { FAQAccordion } from "@/components/shared/FAQAccordion";
+import { CTASection } from "@/components/shared/CTASection";
+import { globalFaqs } from "@/data/faqs";
 
-export const metadata: Metadata = {
-    title: "Urbania Hire in Jaisalmer | Force Urbania 12 15 17 Seater Rental | Sam Dunes & Rajasthan Tours",
-    description: "Urbania hire in Jaisalmer: book Force Urbania 12/15/17 seater luxury van rental for Jaisalmer sightseeing, Sam Sand Dunes, airport & railway transfers and outstation trips to Jodhpur, Bikaner, Jaipur, Udaipur. Best rates for Rajasthan tours, weddings, corporate events. Professional drivers, 24/7 support.",
-    keywords: [
-        "urbania hire in jaisalmer",
-        "force urbania rental jaisalmer",
-        "force urbania hire in jaisalmer",
-        "12 seater urbania jaisalmer",
-        "15 seater urbania jaisalmer",
-        "17 seater urbania jaisalmer",
-        "tempo traveller jaisalmer",
-        "tempo traveller hire in jaisalmer",
-        "luxury van rental jaisalmer",
-        "jaisalmer local sightseeing by urbania",
-        "jaisalmer sam sand dunes tour vehicle",
-        "jaisalmer airport transfer",
-        "jaisalmer railway station pickup drop",
-        "jaisalmer to jodhpur urbania",
-        "jaisalmer to bikaner urbania",
-        "jaisalmer to jaipur urbania",
-        "jaisalmer to udaipur urbania",
-        "jaisalmer desert safari vehicle hire",
-        "wedding bus rental jaisalmer",
-        "jaisalmer taxi service",
-        "urbania hire in bikaner",
-        "urbania hire in jaipur",
-        "urbania hire in rajasthan",
-        "force urbania rental bikaner",
-        "force urbania rental jaipur",
-        "force urbania rental rajasthan",
-        "force urbania hire jodhpur",
-        "force urbania hire udaipur",
-        "force urbania hire jaisalmer",
-        "force urbania hire mount abu",
-        "force urbania hire ajmer",
-        "force urbania hire pushkar",
-        "12 seater urbania rajasthan",
-        "15 seater urbania rajasthan",
-        "17 seater urbania rajasthan",
-        "tempo traveller rajasthan",
-        "tempo traveller bikaner",
-        "tempo traveller jaipur",
-        "luxury van rental rajasthan",
-        "rajasthan tour vehicle rental",
-        "rajasthan tour by force urbania",
-        "wedding car rental bikaner",
-        "wedding bus rental jaipur",
-        "corporate travel rental rajasthan",
-        "bikaner to jaipur urbania",
-        "jaipur to udaipur tempo traveller",
-        "rajasthan group tour bus",
-    ],
-    alternates: {
-        canonical: '/',
-    },
-};
+export const metadata: Metadata = createMetadata({
+  title: "Urbania Hire in Jaisalmer | Sam Dunes & Outstation Trips",
+  description:
+    "Force Urbania on rent in Jaisalmer with driver: fort sightseeing, Sam dunes, station and airport pickup, and trips to Jodhpur or Bikaner.",
+  path: "/",
+  keywords: [
+    "urbania hire in jaisalmer",
+    "urbania on rent in jaisalmer",
+    "force urbania rental jaisalmer",
+    "urbania for sam sand dunes",
+    "jaisalmer station pickup urbania",
+  ],
+});
 
-export default function Home() {
-    return <HomeClient />;
+export default function HomePage() {
+  return (
+    <>
+      <Hero />
+      <FriezeMarquee />
+      <FleetSection />
+      <CoverageMapSection />
+      <TourPackagesGrid />
+      <JourneyGallery />
+      <WhyChooseUs />
+      <ServicesGrid />
+      <Testimonials />
+      <FAQAccordion faqs={globalFaqs} />
+      <CTASection />
+    </>
+  );
 }
